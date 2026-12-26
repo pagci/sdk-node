@@ -51,7 +51,15 @@ export type PaymentOrigin = '' | 'change' | 'debt' | 'transfer' | 'kyc' | 'inter
 export type DocumentType = 'cpf' | 'cnpj';
 export type QRFormat = 'png' | 'svg';
 export type SortOrder = 'newest' | 'oldest' | 'amount' | 'status';
-export type RefundStatus = 'pending' | 'completed' | 'failed';
+export type RefundStatus =
+  /** Accepted. With no withdrawals yet, it is waiting for a busy wallet. */
+  | 'pending'
+  | 'processing'
+  | 'psp_calling'
+  | 'settled'
+  | 'failed'
+  /** Under review by PAGCI. Not final. */
+  | 'frozen';
 
 // ── Nested types ────────────────────────────────────────────────────
 
@@ -407,6 +415,36 @@ export interface RefundParams {
   amount?: number;
   /** Per-recipient distribution (mutually exclusive with amount). */
   recipients?: RefundRecipientEntry[];
+}
+
+/** Why a refund failed, or `under_review` while it is `frozen`. */
+export type RefundErrorCode =
+  | 'insufficient_balance'
+  | 'payment_not_refundable'
+  | 'operation_blocked'
+  | 'wait_expired'
+  | 'reservation_failed'
+  | 'rejected_by_psp'
+  | 'under_review'
+  | 'internal_error';
+
+/** A refund record — `data` of the `refund.*` webhooks. */
+export interface Refund {
+  id: string;
+  payment_id: string;
+  api_owner: string;
+  /** Centavos (integer). */
+  total_amount: number;
+  distribution: RefundDistEntry[];
+  /** Empty while the refund waits for a busy wallet. */
+  withdrawals: { id: string; status: string }[];
+  status: RefundStatus;
+  liquidator: { id: string; name: string; e2e_id?: string };
+  error_code?: RefundErrorCode;
+  /** PT-BR message, only on `failed` and `frozen`. */
+  error?: string;
+  created_at: string;
+  updated_at: string;
 }
 
 /** Distribution entry in a refund response. */

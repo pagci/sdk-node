@@ -36,6 +36,8 @@ export type {
   RefundParams,
   RefundDistEntry,
   RefundResponse,
+  Refund,
+  RefundErrorCode,
   PaymentListParams,
 } from './payment.js';
 
