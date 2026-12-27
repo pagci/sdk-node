@@ -1,7 +1,7 @@
 // ── Webhook types ───────────────────────────────────────────────────
 // Source: cmd/specgen/types.go (WebhookEnvelope, WebhookEndpoint, etc.)
 
-import type { Payment } from './payment.js';
+import type { Payment, Refund } from './payment.js';
 import type { Withdrawal } from './withdrawal.js';
 import type { Balance } from './balance.js';
 import type { ListMeta } from './common.js';
@@ -28,6 +28,7 @@ export enum WebhookEventType {
   WithdrawalSettled = 'withdrawal.settled',
   WithdrawalFailed = 'withdrawal.failed',
   RefundCompleted = 'refund.completed',
+  RefundFailed = 'refund.failed',
 }
 
 // ── Webhook envelope (discriminated union on resource_type) ─────────
@@ -50,7 +51,7 @@ export type WebhookEnvelope =
   | {
       event: string;
       resource_type: 'refund';
-      data: unknown;
+      data: Refund;
       balances?: Record<string, Balance>;
       account_balance?: Balance;
     };

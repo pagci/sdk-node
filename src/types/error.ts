@@ -128,6 +128,10 @@ export enum ErrorCode {
   GovBRSignatureInvalid = 'govbr_signature_invalid',
   PDFConversionFailed = 'pdf_conversion_failed',
   RefundDataInconsistent = 'refund_data_inconsistent',
+  /** The payment was never paid: there is nothing to refund. */
+  PaymentNotPaid = 'payment_not_paid',
+  /** The payment has an open or accepted PIX dispute (MED). */
+  PaymentDisputed = 'payment_disputed',
   PSPDisabled = 'psp_disabled',
   PSPCapabilityMissing = 'psp_capability_missing',
 

@@ -4,6 +4,18 @@ This changelog covers integrator-facing changes only — runtime API contract,
 SDK type signatures, error codes, webhook events. Internal refactors that
 do not affect the npm consumer are not listed.
 
+## Unreleased — Refund lifecycle
+
+- `refund.failed` webhook event (`WebhookEvent.RefundFailed`): an accepted refund
+  ended without returning the money. Handle it: a `201` from
+  `payments.refund()` means **accepted**, not returned.
+- A refund whose wallet is busy is accepted (`pending`, no `withdrawal_ids`)
+  instead of refused with 409. Repeating the same `Idempotency-Key` returns the
+  same refund with its current status.
+- `RefundStatus` now lists the values the API returns (`completed` never
+  existed; it is `settled`). New `Refund` and `RefundErrorCode` types.
+- New error codes `payment_not_paid` and `payment_disputed`.
+
 ## 2.0.1 — 2026-04-28 — Pix-key lookup response slimmed (quick-260428-wv4)
 
 ### What changed

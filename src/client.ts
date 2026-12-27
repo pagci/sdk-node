@@ -33,7 +33,7 @@ export interface PagciConfig {
 
 // ── Webhook verified event (discriminated union by event type) ────────
 
-import type { Payment } from './types/payment.js';
+import type { Payment, Refund } from './types/payment.js';
 import type { Withdrawal } from './types/withdrawal.js';
 import type { Balance } from './types/balance.js';
 
@@ -78,7 +78,12 @@ export interface WithdrawalFailedEvent extends WebhookEventBase {
 }
 export interface RefundCompletedEvent extends WebhookEventBase {
   type: 'refund.completed';
-  data: unknown;
+  data: Refund;
+}
+/** An accepted refund ended without returning the money; the amount is back in the wallet. */
+export interface RefundFailedEvent extends WebhookEventBase {
+  type: 'refund.failed';
+  data: Refund;
 }
 
 /** Discriminated union of all webhook events. Switch on `event.type` for type narrowing. */
@@ -90,7 +95,8 @@ export type WebhookEvent =
   | PaymentDisputeEvent
   | WithdrawalSettledEvent
   | WithdrawalFailedEvent
-  | RefundCompletedEvent;
+  | RefundCompletedEvent
+  | RefundFailedEvent;
 
 // ── Client ───────────────────────────────────────────────────────────
 

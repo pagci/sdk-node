@@ -36,6 +36,8 @@ export type {
   RefundParams,
   RefundDistEntry,
   RefundResponse,
+  Refund,
+  RefundErrorCode,
   PaymentListParams,
 } from './payment.js';
 
@@ -55,7 +57,6 @@ export type {
 export type {
   Balance,
   TotalBalance,
-  BatchBalance,
   WalletListParams,
 } from './balance.js';
 
@@ -134,17 +135,6 @@ export type {
   ExternalCreditListParams,
   ExternalCreditListResponse,
 } from './externalCredit.js';
-
-export type {
-  FeeConfig,
-  Reserve,
-  TierBreakdown,
-  RecipientFormula,
-  FeeTier,
-  FeeResponse,
-  FeePreviewRecipient,
-  FeePreviewResponse,
-} from './fee.js';
 
 export type {
   LookupPixKeyType,

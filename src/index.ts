@@ -11,6 +11,7 @@ export type {
   WithdrawalSettledEvent,
   WithdrawalFailedEvent,
   RefundCompletedEvent,
+  RefundFailedEvent,
 } from './client.js';
 
 // ── Errors ───────────────────────────────────────────────────────────
@@ -99,6 +100,8 @@ export type {
   RefundParams,
   RefundDistEntry,
   RefundResponse,
+  Refund,
+  RefundErrorCode,
   PaymentListParams,
   GiftStatus,
   GiftMethod,
